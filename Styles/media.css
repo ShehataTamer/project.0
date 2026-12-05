@@ -1,0 +1,2018 @@
+/* =====================================================
+   media.css  —  اربطه بعد ملف الـ CSS الأساسي
+   <link rel="stylesheet" href="Styles/style.css">
+   <link rel="stylesheet" href="Styles/media.css">
+
+   الفكرة:
+   - 992px وأقل : تابلت  (نفس تصميم الديسكتوب لكن مصغّر)
+   - 768px وأقل : الشكل اللي في الصور (حوالي 600px) — نفس الأعمدة بس بخطوط وأحجام صغيرة
+   - 576px وأقل : موبايل (الأقسام بتنزل تحت بعض)
+   ===================================================== */
+
+
+/* =====================================================
+   0) إصلاحات عامة
+   ===================================================== */
+html{
+    overflow-x: hidden;
+}
+body{
+    height: auto;               /* بدل 8500px */
+    overflow-x: hidden;
+}
+img{
+    max-width: 100%;
+}
+/* الـ CSS الأساسي كاتبه .foooter-wrapper بـ 3 o */
+.footer-wrapper{
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   1) المينيو الجانبي (Sidebar) — بيفتح بأيقونة الـ bars
+   ===================================================== */
+.menu-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+    z-index: 999;
+}
+.menu-overlay.active{
+    opacity: 1;
+    visibility: visible;
+}
+
+.side-menu{
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(480px, 100%);
+    height: 100vh;
+    background: var(--blackColor);
+    color: var(--whiteColor);
+    padding: 40px 32px 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+    z-index: 1000;
+}
+.side-menu.active{
+    transform: translateX(0);
+}
+body.menu-open{
+    overflow: hidden;
+}
+
+.side-menu .close-btn{
+    width: 62px;
+    height: 42px;
+    border: none;
+    border-radius: 30px;
+    background: #777;
+    color: var(--whiteColor);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+.side-menu .close-btn:hover{
+    background: var(--primaryColor);
+}
+
+.side-menu .side-logo{
+    display: block;
+    width: 310px;
+    max-width: 100%;
+    margin: 60px 0 20px;
+}
+
+.side-menu .side-desc{
+    font-size: 22px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.side-menu .side-socials{
+    display: flex;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+.side-menu .side-socials a{
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 1px solid var(--whiteColor);
+    color: var(--whiteColor);
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.side-menu .side-socials a:hover{
+    color: var(--primaryColor);
+    border-color: var(--primaryColor);
+}
+
+.side-menu .side-title{
+    font-size: 30px;
+    font-family: var(--font-2);
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--whiteColor);
+    width: 80%;
+}
+
+.side-menu .side-contact{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 30px;
+}
+.side-menu .side-contact li{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 18px;
+    line-height: 1.9;
+}
+.side-menu .side-contact li > i{
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--primaryColor);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.side-menu .side-gallery{
+    display: flex;
+    gap: 12px;
+    margin: 0 -32px;
+    overflow-x: auto;
+}
+.side-menu .side-gallery img{
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+}
+
+/* روابط التنقل جوه المينيو: بتظهر في الموبايل بس (576px وأقل) */
+.side-menu .side-links{
+    display: none;
+    list-style: none;
+    flex-direction: column;
+    margin: 30px 0;
+}
+.side-menu .side-links li a{
+    display: block;
+    padding: 14px 0;
+    color: var(--whiteColor);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    transition: 0.3s;
+}
+.side-menu .side-links li a:hover{
+    color: var(--primaryColor);
+}
+
+
+/* =====================================================
+   1.5) قسم الجدول (Tournament Schedule) — الستايل الأساسي
+   ===================================================== */
+.schedule .schedule-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+.schedule .sec-heading{
+    align-items: flex-start;
+    text-align: left;
+    gap: 12px;
+}
+.schedule .sec-heading b{
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+.schedule .sec-heading p{
+    font-size: 34px;
+    text-transform: uppercase;
+}
+.schedule .schedule-head .btn{
+    width: 140px;
+    padding: 8px;
+    font-size: 11px;
+    text-transform: none;
+}
+
+.schedule .schedule-body{
+    display: flex;
+    align-items: flex-start;
+    gap: 63px;
+}
+
+.schedule .schedule-dates{
+    width: 200px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.schedule .date-tab{
+    height: 95px;
+    padding: 0 18px;
+    background: var(--seconderyColor);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.schedule .date-tab h3{
+    font-family: var(--font-2);
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+.schedule .date-tab span{
+    font-family: var(--font-2);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+.schedule .date-tab:hover{
+    background: var(--primaryColor);
+}
+
+.schedule .schedule-matches{
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.schedule .match{
+    background: var(--blackColor);
+    border: 1px solid #3b3850;
+    transition: 0.3s;
+}
+.schedule .match-main{
+    height: 77px;
+    padding: 0 12px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 15px;
+}
+.schedule .match-team{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--font-2);
+    font-size: 13px;
+}
+.schedule .match-team.right{
+    justify-content: flex-end;
+}
+.schedule .match-team img{
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.schedule .match-score{
+    font-family: sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    text-align: center;
+}
+.schedule .match-time{
+    background: #34304a;
+    text-align: center;
+    padding: 11px 10px;
+    font-family: var(--font-2);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+.schedule .match:hover,
+.schedule .match.active{
+    border-color: var(--primaryColor);
+}
+.schedule .match:hover .match-time,
+.schedule .match.active .match-time{
+    background: var(--primaryColor);
+}
+
+
+/* =====================================================
+   2) لابتوب صغير  —  1200px وأقل
+   ===================================================== */
+@media (max-width: 1200px){
+
+    section{
+        padding: 80px 5%;
+    }
+
+    nav .top-nav,
+    nav .down-nav{
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+    nav .down-nav ul{
+        gap: 12px;
+    }
+
+    header .hero .details{
+        left: 120px;
+    }
+    header .hero .details h1{
+        font-size: 50px;
+    }
+
+    .battel .container{
+        padding: 80px 60px 160px;
+    }
+    .battel .container .teams .time{
+        width: 200px;
+        height: 200px;
+    }
+
+    .games .container{
+        gap: 30px;
+        grid-template-columns: 1fr 1.5fr 1fr;
+    }
+    .games .container .card .data{
+        padding: 25px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .games .container .card .data .subData h3{
+        font-size: 24px;
+    }
+
+    .players .container-2 .card .card-data{
+        padding: 40px;
+    }
+    .players .container-2 .card .card-data h3{
+        font-size: 36px;
+    }
+    .players .container-2 .card > img{
+        max-width: 45%;
+        object-fit: contain;
+    }
+}
+
+
+/* =====================================================
+   3) تابلت  —  992px وأقل  (نفس الديسكتوب لكن أصغر)
+   ===================================================== */
+@media (max-width: 992px){
+
+    /* النافبار */
+    nav .down-nav ul{
+        gap: 14px;
+    }
+    nav .down-nav ul li{
+        padding: 30px 3px;
+    }
+    nav .down-nav ul li a{
+        font-size: 12px;
+    }
+    nav .down-nav .details .btn{
+        width: 160px;
+        font-size: 13px;
+        padding: 12px;
+    }
+
+    /* الهيرو */
+    header{
+        height: 50vw;
+        min-height: 300px;
+    }
+    header .hero .details{
+        left: 5%;
+        right: 5%;
+    }
+    header .hero .details h1{
+        font-size: 40px;
+    }
+
+    /* Battle */
+    .battel .container{
+        padding: 70px 40px 150px;
+    }
+    .battel .container .teams{
+        gap: 25px;
+    }
+    .battel .container .teams .time{
+        width: 170px;
+        height: 170px;
+        font-size: 26px;
+    }
+
+    /* Games */
+    .games .container{
+        gap: 20px;
+    }
+
+    /* Game theme */
+    .game-theme{
+        padding-right: 5%;
+        padding-bottom: 200px;
+    }
+    .game-theme .container-2{
+        padding-right: 0;
+    }
+    .game-theme .container-2 .card{
+        width: 200px;
+        height: 200px;
+    }
+    .game-theme .container-2 .card h3{
+        font-size: 32px;
+    }
+
+    /* Players */
+    .players .container-2{
+        gap: 15px;
+    }
+    .players .container-2 .card .card-data{
+        padding: 25px;
+    }
+    .players .container-2 .card .card-data h3{
+        font-size: 28px;
+    }
+
+    /* Pricing: الـ 3 كروت جنب بعض وتصغر */
+    .pricing .cards{
+        flex-wrap: nowrap;
+    }
+    .pricing .cards .card{
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 310px;
+    }
+    .pricing .cards .card .card-header,
+    .pricing .cards .card .card-body{
+        width: 100%;
+    }
+
+    /* Tournament schedule */
+    .schedule .schedule-body{
+        gap: 30px;
+    }
+    .schedule .schedule-dates{
+        width: 170px;
+    }
+}
+
+
+/* =====================================================
+   4) الشكل اللي في الصور  —  768px وأقل
+   ===================================================== */
+@media (max-width: 768px){
+
+    /* عام */
+    section{
+        padding: 50px 3%;
+    }
+    section .sec-heading{
+        gap: 10px;
+    }
+    section .sec-heading b{
+        font-size: 13px;
+        letter-spacing: 0;
+    }
+    section .sec-heading p{
+        font-size: 26px;
+    }
+    .btn{
+        width: 150px;
+        padding: 8px;
+        font-size: 11px;
+        border-width: 2px;
+    }
+
+    /* ---------- النافبار ---------- */
+    nav .top-nav{
+        padding: 6px 3%;
+        gap: 10px;
+    }
+    nav .top-nav > p{
+        font-size: 10px;
+        font-family: var(--font-2);
+    }
+    nav .top-nav .top-navData{
+        gap: 10px;
+    }
+    nav .top-nav .top-navData div{
+        gap: 8px;
+    }
+    nav .top-nav .top-navData div i{
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
+    }
+    nav .top-nav .top-navData div p{
+        font-size: 10px;
+        font-family: var(--font-2);
+    }
+    nav .down-nav{
+        padding: 0 3%;
+    }
+    nav .down-nav .logo img{
+        max-width: 105px;
+    }
+    nav .down-nav ul{
+        gap: 10px;
+    }
+    nav .down-nav ul li{
+        padding: 20px 0;
+    }
+    nav .down-nav ul li a{
+        font-size: 10px;
+        font-family: var(--font-2);
+    }
+    nav .down-nav .details{
+        gap: 12px;
+    }
+    nav .down-nav .details i{
+        font-size: 17px;
+    }
+    nav .down-nav .details .btn{
+        display: none;
+    }
+
+    /* ---------- الهيرو (الصورة بس، زي الصور) ---------- */
+    header{
+        height: clamp(220px, 55vw, 420px);
+        min-height: 0;
+    }
+    header .hero .details{
+        left: 0;
+        right: 0;
+        padding: 0 4%;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+    header .hero .details h1{
+        font-size: clamp(16px, 5vw, 34px);
+    }
+    header .hero .details p{
+        font-size: clamp(10px, 2.8vw, 16px);
+    }
+    header .hero .details div{
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 8px;
+    }
+    header .hero .details .btn{
+        width: clamp(80px, 24vw, 130px);
+        padding: 9px 4px;
+        font-size: clamp(9px, 2.4vw, 12px);
+    }
+    header > img{
+        height: 50px;
+    }
+
+    /* ---------- Battle ---------- */
+    .battel{
+        padding-left: 4%;
+        padding-right: 4%;
+        gap: 25px;
+    }
+    .battel .container{
+        padding: 35px 25px 90px;
+        gap: 25px;
+    }
+    .battel .container .battel-tittle h2{
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+    .battel .container .battel-tittle p{
+        font-size: 13px;
+    }
+    .battel .container .teams{
+        gap: 15px;
+    }
+    .battel .container .teams .team{
+        gap: 12px;
+    }
+    .battel .container .teams .team > img{
+        width: 70px;
+        flex-shrink: 0;
+    }
+    .battel .container .teams .team .details{
+        gap: 8px;
+    }
+    .battel .container .teams .team .details h3{
+        font-size: 11px;
+    }
+    .battel .container .teams .team .details div{
+        gap: 5px;
+        font-size: 10px;
+    }
+    .battel .container .teams .team .details div img{
+        width: 75px;
+    }
+    .battel .container .teams .time{
+        width: 110px;
+        height: 110px;
+        font-size: 16px;
+    }
+    .battel .container .teams .time button{
+        bottom: -30px;
+        width: 112px;
+        padding: 6px;
+        font-size: 9px;
+    }
+    .battel .btns button{
+        width: 40px;
+        height: 12px;
+    }
+
+    /* ---------- Games ---------- */
+    .games{
+        padding-left: 1.5%;
+        padding-right: 1.5%;
+        gap: 30px;
+    }
+    .games .container{
+        gap: 10px;
+        grid-template-columns: 1fr 1.8fr 1fr;
+    }
+    .games .container .card .data{
+        left: 8px;
+        bottom: 8px;
+        width: calc(100% - 16px);
+        padding: 10px;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: flex-end;
+    }
+    /* subData بيتفكّ عشان العنوان يتوسّط فوق الداتا والزرار */
+    .games .container .card .data .subData{
+        display: contents;
+    }
+    .games .container .card .data .subData h3{
+        flex: 0 0 100%;
+        text-align: center;
+        font-size: 16px;
+    }
+    .games .container .card .data .subData > div{
+        gap: 14px;
+    }
+    .games .container .card .data .subData > div div p{
+        font-size: 9px;
+        margin-bottom: 2px;
+    }
+    .games .container .card .data .subData > div div h4{
+        font-size: 12px;
+    }
+    .games .container .card .data .btn{
+        width: 70px;
+        padding: 6px;
+        font-size: 9px;
+    }
+
+    /* ---------- Game theme ---------- */
+    .game-theme{
+        padding: 50px 4% 90px;
+    }
+    .game-theme .container{
+        grid-template-columns: 2fr 1fr;
+        gap: 10px;
+    }
+    .game-theme .container .data{
+        gap: 12px;
+    }
+    .game-theme .container .data .sec-heading p{
+        font-size: 28px;
+    }
+    .game-theme .container .data .subData{
+        grid-template-columns: 1.6fr 1fr;
+        gap: 15px 20px;
+    }
+    .game-theme .container .data .subData > p{
+        font-size: 9px;
+        line-height: 1.5;
+    }
+    .game-theme .container .data .subData div p{
+        font-size: 9px;
+        gap: 6px;
+        align-items: flex-start;
+    }
+    .game-theme .container .data .subData div p img{
+        width: 13px;
+    }
+    .game-theme .container .data .subData .sec-logos{
+        flex-direction: row;
+        gap: 20px;
+        grid-column: 1 / -1;
+    }
+    .game-theme .container .data .sec-logos img{
+        height: 36px;
+        width: auto;
+    }
+    .game-theme .container > img{
+        width: 100%;
+    }
+    .game-theme .container-2{
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 8px;
+        padding-right: 0;
+        margin-top: 10px;
+    }
+    .game-theme .container-2 .card{
+        width: calc(25% - 6px);
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+    .game-theme .container-2 .card h3{
+        font-size: 22px;
+    }
+    .game-theme .container-2 .card p{
+        font-size: 8px;
+    }
+    .game-theme .container-2 .card .card-logo{
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    /* ---------- Players ---------- */
+    .players{
+        padding-left: 1.5%;
+        padding-right: 1.5%;
+        gap: 40px;
+    }
+    .players .container{
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+    .players .container div{
+        height: 140px;
+    }
+    .players .container div h3{
+        font-size: 9px;
+        padding: 6px;
+    }
+    .players .container div img{
+        width: 90px;
+    }
+    .players .container-2{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .players .container-2 .card .card-data{
+        padding: 18px 12px;
+        gap: 10px;
+        align-items: center;
+        text-align: center;
+    }
+    .players .container-2 .card .card-data h3{
+        font-size: 17px;
+    }
+    .players .container-2 .card .card-data p{
+        font-size: 8px;
+    }
+    .players .container-2 .card .card-data p:last-of-type{
+        font-size: 7px;
+        gap: 4px;
+    }
+    .players .container-2 .card .card-data div{
+        gap: 6px;
+    }
+    .players .container-2 .card .card-data div i{
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+    }
+    .players .container-2 .card > img{
+        width: 46%;
+        max-width: none;
+        align-self: flex-end;
+        object-fit: contain;
+    }
+    .players .container-2 .card:nth-child(odd) > img,
+    .players .container-2 .card:nth-child(even) > img{
+        margin: 0;
+    }
+
+    /* ---------- Pricing ---------- */
+    .pricing{
+        padding-left: 3.5%;
+        padding-right: 3.5%;
+    }
+    .pricing .cards{
+        gap: 30px;
+    }
+    .pricing .cards .card{
+        gap: 20px;
+    }
+    .pricing .cards .card .card-header{
+        padding-bottom: 18px;
+    }
+    .pricing .cards .card .card-header h4{
+        font-size: 12px;
+    }
+    .pricing .cards .card .card-header h2{
+        font-size: 28px;
+    }
+    .pricing .cards .card .card-header p{
+        font-size: 11px;
+    }
+    .pricing .cards .card .card-body{
+        padding: 10px 8px 15px;
+    }
+    .pricing .cards .card .card-body li{
+        font-size: 9px;
+        padding: 6px 4px;
+        text-align: center;
+    }
+    .pricing .cards .card .card-body > div{
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    .pricing .cards .card .card-body .btn{
+        width: 106px;
+        padding: 7px;
+        font-size: 9px;
+    }
+
+    /* ---------- Tournament schedule ---------- */
+    .schedule{
+        padding: 50px 2%;
+    }
+    .schedule .schedule-head{
+        margin-bottom: 40px;
+        align-items: center;
+    }
+    .schedule .sec-heading b{
+        font-size: 12px;
+    }
+    .schedule .sec-heading p{
+        font-size: 26px;
+    }
+    .schedule .schedule-head .btn{
+        width: 116px;
+        padding: 7px;
+        font-size: 10px;
+    }
+    .schedule .schedule-body{
+        gap: 19px;
+    }
+    .schedule .schedule-dates{
+        width: 144px;
+    }
+    .schedule .date-tab{
+        height: 76px;
+        padding: 0 12px;
+        gap: 8px;
+    }
+    .schedule .date-tab h3{
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+    .schedule .date-tab span{
+        font-size: 8px;
+    }
+    .schedule .match-main{
+        height: 54px;
+        padding: 0 8px;
+        gap: 8px;
+    }
+    .schedule .match-team{
+        gap: 10px;
+        font-size: 10px;
+    }
+    .schedule .match-team img{
+        width: 36px;
+        height: 36px;
+    }
+    .schedule .match-score{
+        font-size: 16px;
+    }
+    .schedule .match-time{
+        font-size: 8px;
+        letter-spacing: 1px;
+        padding: 8px;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer-section{
+        padding: 40px 15px 20px;
+    }
+    .footer-logo img{
+        max-height: 44px;
+    }
+    .footer-description{
+        font-size: 12px;
+        max-width: 480px;
+    }
+    .footer-socials i{
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
+    }
+    /* كل الصور في صف واحد مهما كان عددها */
+    .footer-gallery{
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 10px;
+        max-width: none;
+    }
+    .footer-links{
+        gap: 18px;
+    }
+    .footer-links a{
+        text-decoration: underline;
+    }
+}
+
+
+/* =====================================================
+   5) موبايل  —  576px وأقل  (الأقسام تنزل تحت بعض)
+   ===================================================== */
+@media (max-width: 576px){
+
+    section{
+        padding: 40px 4%;
+    }
+    section .sec-heading p{
+        font-size: 22px;
+    }
+
+    /* النافبار: اللينكات تتخفى وتظهر جوه المينيو الجانبي */
+    nav .top-nav{
+        justify-content: center;
+    }
+    nav .top-nav > p{
+        width: 100%;
+        text-align: center;
+        font-size: clamp(8px, 3vw, 12px);
+    }
+    nav .top-nav .top-navData{
+        display: none;
+    }
+    nav .down-nav ul{
+        display: none;
+    }
+    nav .down-nav > img{
+        display: none;
+    }
+    .side-menu .side-links{
+        display: flex;
+    }
+
+    /* Battle: يفضل في صف واحد زي الصورة */
+    .battel{
+        padding-left: 2.5%;
+        padding-right: 2.5%;
+    }
+    .battel .container{
+        padding: 30px 10px 60px;
+        gap: 20px;
+    }
+    .battel .container .battel-tittle h2{
+        font-size: clamp(13px, 5vw, 22px);
+    }
+    .battel .container .battel-tittle p{
+        font-size: clamp(10px, 3.2vw, 14px);
+    }
+    .battel .container .teams{
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 6px;
+    }
+    .battel .container .teams .team,
+    .battel .container .teams .team:last-child{
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+    }
+    .battel .container .teams .team:last-child{
+        flex-direction: column-reverse;   /* اللوجو فوق، والاسم تحته */
+    }
+    .battel .container .teams .team > img{
+        width: clamp(50px, 18vw, 80px);
+    }
+    .battel .container .teams .team .details,
+    .battel .container .teams .team:last-child .details{
+        align-items: center;
+        gap: 6px;
+    }
+    .battel .container .teams .team .details h3,
+    .battel .container .teams .team:last-child .details h3{
+        font-size: clamp(9px, 3vw, 13px);
+        text-align: center;
+    }
+    .battel .container .teams .team .details div{
+        justify-content: center;
+        gap: 3px;
+        font-size: clamp(7px, 2.4vw, 10px);
+    }
+    .battel .container .teams .team .details div img{
+        width: clamp(50px, 16vw, 75px);
+    }
+    .battel .container .teams .time{
+        width: clamp(70px, 22vw, 110px);
+        height: clamp(70px, 22vw, 110px);
+        font-size: clamp(12px, 4vw, 18px);
+        margin-bottom: 34px;
+    }
+    .battel .container .teams .time button{
+        bottom: -34px;
+        width: clamp(90px, 30vw, 115px);
+        padding: 6px 4px;
+        font-size: clamp(7px, 2.4vw, 10px);
+    }
+
+    /* Games: عمود واحد */
+    .games .container{
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    /* الكلام يفضل فوق الصورة زي الصور */
+    .games .container .card .data{
+        left: 10px;
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 12px;
+    }
+    .games .container .card .data .subData h3{
+        font-size: 18px;
+    }
+
+    /* Game theme */
+    .game-theme{
+        padding: 40px 4% 90px;
+    }
+    .game-theme .container{
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    .game-theme .container > img{
+        max-width: 70%;
+        margin: 0 auto;
+    }
+    .game-theme .container .data .subData{
+        grid-template-columns: 1fr;
+    }
+    .game-theme .container-2{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+    .game-theme .container-2 .card{
+        width: 150px;
+        height: 150px;
+    }
+
+    /* Players */
+    .players .container div{
+        height: 110px;
+    }
+    .players .container div img{
+        width: 60px;
+    }
+    .players .container div h3{
+        font-size: 8px;
+        padding: 4px;
+    }
+    .players .container-2{
+        grid-template-columns: 1fr;
+    }
+
+    /* Pricing: الكروت تحت بعض */
+    .pricing .cards{
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+    .pricing .cards .card{
+        flex: none;
+        width: 100%;
+        max-width: 310px;
+    }
+
+    /* Tournament schedule: التواريخ فوق المباريات */
+    .schedule .schedule-body{
+        flex-direction: column;
+        gap: 25px;
+    }
+    .schedule .schedule-dates{
+        width: 100%;
+        flex-direction: column;
+        overflow-x: visible;
+    }
+    .schedule .date-tab{
+        flex: none;
+        width: 100%;
+        height: 66px;
+    }
+    .schedule .schedule-matches{
+        width: 100%;
+    }
+
+    /* Sidebar */
+    .side-menu{
+        padding: 25px 20px 0;
+    }
+    .side-menu .side-logo{
+        margin-top: 40px;
+    }
+    .side-menu .side-desc{
+        font-size: 18px;
+    }
+    .side-menu .side-socials{
+        gap: 15px;
+    }
+    .side-menu .side-socials a{
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
+    .side-menu .side-title{
+        font-size: 24px;
+        width: 100%;
+    }
+    .side-menu .side-contact li{
+        font-size: 15px;
+    }
+    .side-menu .side-gallery{
+        margin: 0 -20px;
+    }
+
+    /* Footer */
+    .footer-gallery{
+        grid-auto-flow: row;
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* =====================================================
+   5.5) تكملة الموبايل  —  576px وأقل
+   ===================================================== */
+@media (max-width: 576px){
+
+    header{
+        height: clamp(220px, 80vw, 400px);
+    }
+    header .hero .details h1{
+        font-size: clamp(16px, 6.5vw, 30px);
+    }
+    header .hero .details p{
+        font-size: clamp(10px, 3.6vw, 16px);
+    }
+    header .hero .details .btn{
+        width: clamp(80px, 30vw, 120px);
+        font-size: clamp(9px, 3vw, 12px);
+    }
+
+    .btn{
+        max-width: 100%;
+    }
+    header > img{
+        height: 36px;
+    }
+    .schedule .schedule-head{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    .game-theme .container .data .subData .sec-logos{
+        flex-wrap: wrap;
+    }
+    .game-theme .container-2 .card{
+        width: min(150px, 100%);
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+    .pricing .cards .card .card-header,
+    .pricing .cards .card .card-body{
+        width: 100%;
+    }
+    .footer-gallery{
+        gap: 8px;
+    }
+}
+
+
+/* =====================================================
+   6) موبايل صغير  —  400px وأقل
+   ===================================================== */
+@media (max-width: 400px){
+
+    section{
+        padding: 35px 4%;
+    }
+    section .sec-heading p{
+        font-size: 20px;
+    }
+    section .sec-heading b{
+        font-size: 12px;
+    }
+
+    /* نافبار */
+    nav .top-nav .top-navData > div:nth-child(2){
+        display: none;           /* الإيميل يتخفى */
+    }
+    nav .down-nav .logo img{
+        max-width: 95px;
+    }
+    nav .down-nav .details{
+        gap: 10px;
+    }
+
+    /* Players: كل حاجة عمود واحد */
+    .players .container{
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+    .players .container div{
+        height: 120px;
+    }
+    .players .container div h3{
+        font-size: 10px;
+    }
+    .players .container-2 .card{
+        flex-direction: column;
+    }
+    .players .container-2 .card > img{
+        order: -1;
+        width: 60%;
+        align-self: center;
+    }
+    .players .container-2 .card .card-data{
+        padding: 20px 12px;
+    }
+    .players .container-2 .card .card-data h3{
+        font-size: 22px;
+    }
+    .players .container-2 .card .card-data p,
+    .players .container-2 .card .card-data p:last-of-type{
+        font-size: 10px;
+    }
+    .players .container-2 .card .card-data div i{
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    /* Game theme / Schedule / Footer */
+    .game-theme .container-2 .card{
+        width: min(130px, 100%);
+    }
+    .schedule .date-tab{
+        flex-basis: 120px;
+    }
+    .footer-links{
+        gap: 12px;
+    }
+
+    /* Sidebar */
+    .side-menu .side-contact li > i{
+        width: 42px;
+        height: 42px;
+        font-size: 15px;
+    }
+    .side-menu .side-gallery img{
+        height: 120px;
+    }
+}
+
+
+/* =====================================================
+   7) موبايل صغير جدًا  —  320px وأقل
+   ===================================================== */
+@media (max-width: 320px){
+
+    section .sec-heading p{
+        font-size: 18px;
+    }
+    nav .top-nav .top-navData div p{
+        font-size: 9px;
+    }
+
+    /* Games: الكلام فوق الصورة بحجم أصغر */
+    .games .container .card .data{
+        padding: 8px;
+        left: 6px;
+        bottom: 6px;
+        width: calc(100% - 12px);
+    }
+    .games .container .card .data .subData h3{
+        font-size: 14px;
+    }
+    .games .container .card .data .subData > div div h4{
+        font-size: 11px;
+    }
+    .games .container .card .data .btn{
+        width: 64px;
+        padding: 5px;
+        font-size: 8px;
+    }
+
+    /* Game theme */
+    .game-theme .container .data .sec-heading p{
+        font-size: 22px;
+    }
+    .game-theme .container .data .sec-logos img{
+        height: 28px;
+    }
+
+    /* Schedule: اللوجو فوق الاسم */
+    .schedule .match-main{
+        height: auto;
+        padding: 8px 6px;
+    }
+    .schedule .match-team{
+        flex-direction: column;
+        text-align: center;
+        gap: 4px;
+        font-size: 9px;
+    }
+    .schedule .match-team.right{
+        flex-direction: column-reverse;
+        justify-content: center;
+    }
+    .schedule .match-team img{
+        width: 28px;
+        height: 28px;
+    }
+    .schedule .match-score{
+        font-size: 14px;
+    }
+    .schedule .match-time{
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Footer */
+    .footer-gallery{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-socials{
+        gap: 8px;
+    }
+    .footer-socials i{
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+    .footer-description{
+        font-size: 11px;
+    }
+    .footer-links a{
+        font-size: 9px;
+    }
+
+    /* Sidebar */
+    .side-menu .close-btn{
+        width: 52px;
+        height: 36px;
+    }
+    .side-menu .side-desc{
+        font-size: 16px;
+    }
+    .side-menu .side-socials{
+        gap: 10px;
+    }
+    .side-menu .side-socials a{
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+    .side-menu .side-contact li{
+        font-size: 13px;
+        gap: 10px;
+    }
+}
+
+
+/* =====================================================
+   8) أصغر شاشة  —  260px وأقل
+   ===================================================== */
+@media (max-width: 260px){
+
+    section{
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+    section .sec-heading p{
+        font-size: 16px;
+    }
+    nav .top-nav{
+        padding: 5px 2%;
+    }
+    nav .top-nav .top-navData div p{
+        font-size: 8px;
+    }
+    nav .top-nav .top-navData div i{
+        width: 20px;
+        height: 20px;
+        font-size: 8px;
+    }
+    nav .down-nav .logo img{
+        max-width: 80px;
+    }
+    nav .down-nav .details i{
+        font-size: 15px;
+    }
+    .game-theme .container-2 .card{
+        width: min(120px, 100%);
+    }
+    .pricing .cards .card .card-header h2{
+        font-size: 24px;
+    }
+    .schedule .date-tab{
+        flex-basis: 120px;
+    }
+    .footer-links{
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+
+/* =====================================================
+   9) تعديلات أخيرة بعد التجربة
+   ===================================================== */
+@media (max-width: 576px){
+    /* زرار Watch Stream في سطر واحد زي الصورة */
+    .battel .container .teams .time button{
+        white-space: nowrap;
+        width: max-content;
+        min-width: 90px;
+        padding-right: 16px;
+    }
+    /* أزرار الهيرو بدون كسر سطر */
+    header .hero .details .btn{
+        white-space: nowrap;
+    }
+}
+@media (max-width: 320px){
+    .battel .container .teams .time button{
+        min-width: 0;
+        padding: 5px 6px;
+    }
+}
+
+/* قوائم الأسعار بدون نقط */
+.pricing .cards .card .card-body ul{
+    list-style: none;
+}
+
+/* =====================================================
+   10) لمسات أخيرة زي الصورة — 576px وأقل
+   ===================================================== */
+@media (max-width: 576px){
+    /* مفيش أشكال حمرا تحت الهيرو وتحت كارت Battle */
+    header > img,
+    .battel .container > img{
+        display: none;
+    }
+    /* الأزرار بحروف عادية زي الصورة (Browse Game / watch stream) */
+    header .hero .details .btn,
+    .battel .container .teams .time button{
+        text-transform: none;
+    }
+    /* التايمر من غير دايرة */
+    .battel .container .teams .time{
+        background: transparent;
+    }
+}
+
+/* نقط السلايدر: الأولى مليانة زي الصورة */
+@media (max-width: 768px){
+    section .btns button:first-child{
+        background: var(--whiteColor);
+    }
+}
+
+/* =====================================================
+   11) أقل من 300px — Battle تحت بعض عشان الزرار يتساع
+   ===================================================== */
+@media (max-width: 300px){
+    .battel .container .teams{
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 22px;
+    }
+    .battel .container .teams .team:last-child{
+        order: 3;
+    }
+    .battel .container .teams .time button{
+        min-width: 90px;
+        padding: 6px 12px;
+    }
+}
+
+
+/* =====================================================
+   12) الجدول القديم (.schedule-section) — لو لسه بتستخدم الـ HTML القديم
+   ===================================================== */
+.schedule-section{
+    margin: 0 auto;
+}
+.data-tab.active{
+    background: linear-gradient(90deg, #ff6b8b, #ff8577);
+    width: calc(100% + 14px);
+    padding-right: 32px;
+    clip-path: polygon(0 0, 93% 0, 100% 50%, 93% 100%, 0 100%);
+    border-bottom: none;
+}
+.team.right{
+    justify-content: flex-end;
+}
+.scor{
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+@media (max-width: 992px){
+    .schedule-container{
+        gap: 20px;
+    }
+    .dates-sidebar{
+        width: 190px;
+    }
+}
+
+@media (max-width: 768px){
+    .dates-sidebar{
+        width: 150px;
+    }
+    .data-tab{
+        padding: 14px 12px;
+    }
+    .data-tab h3{
+        font-size: 12px;
+    }
+    .data-tab span{
+        font-size: 9px;
+    }
+    .data-tab.active{
+        width: calc(100% + 8px);
+        padding-right: 20px;
+    }
+    .match-top{
+        padding: 10px 12px;
+        gap: 8px;
+    }
+    .match-top .team{
+        gap: 8px;
+        width: 36%;
+    }
+    .match-top .team img{
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+    .team-name{
+        font-size: 11px;
+    }
+    .scor{
+        font-size: 16px;
+    }
+    .match-bottom{
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+}
+
+@media (max-width: 576px){
+    .schedule-container{
+        flex-direction: column;
+    }
+    .dates-sidebar{
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+    }
+    .data-tab{
+        flex: 0 0 150px;
+    }
+    .data-tab.active{
+        width: auto;
+        clip-path: none;
+        padding-right: 12px;
+    }
+    .matches-list{
+        width: 100%;
+    }
+}
+
+@media (max-width: 320px){
+    .match-top{
+        padding: 8px 6px;
+        gap: 4px;
+    }
+    .match-top .team,
+    .match-top .team.right{
+        flex-direction: column;
+        text-align: center;
+        gap: 4px;
+        width: 35%;
+        justify-content: center;
+    }
+    .match-top .team.right{
+        flex-direction: column-reverse;
+    }
+    .match-top .team img{
+        width: 28px;
+        height: 28px;
+    }
+    .team-name{
+        font-size: 9px;
+    }
+    .scor{
+        font-size: 14px;
+    }
+    .match-bottom{
+        font-size: 8px;
+    }
+}
+
+
+/*      جزء الصوره بالنضاره        */
+
+@media (max-width: 992px){
+    .cta{
+        min-height: 280px;
+        padding: 70px 5%;
+    }
+    .cta .cta-content h2{
+        font-size: 38px;
+    }
+}
+@media (max-width: 768px){
+    .cta{
+        min-height: 220px;
+        padding: 50px 5%;
+    }
+    .cta .cta-content h2{
+        font-size: clamp(24px, 6vw, 32px);
+    }
+    .cta .cta-content p{
+        font-size: 12px;
+    }
+}
+@media (max-width: 576px){
+    .cta{
+        min-height: 190px;
+        padding: 40px 5%;
+    }
+    .cta .cta-content{
+        gap: 10px;
+    }
+}
+@media (max-width: 320px){
+    .cta{
+        min-height: 160px;
+    }
+    .cta .cta-content h2{
+        font-size: 20px;
+    }
+    .cta .cta-content p{
+        font-size: 10px;
+    }
+}
+
+
+
+
+/* ===== المينيو الجانبي بدون جافاسكريبت ===== */
+.menu-check,
+.mobile-menu,
+.mobile-overlay{
+    display: none;
+}
+.menu-btn{
+    cursor: pointer;
+}
+
+@media (max-width: 992px){
+
+    .mobile-overlay{
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.4s;
+        z-index: 999;
+        cursor: pointer;
+    }
+    .mobile-menu{
+        display: block;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(480px, 100%);
+        height: 100vh;
+        background: var(--blackColor);
+        color: var(--whiteColor);
+        padding: 40px 32px 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        transform: translateX(100%);
+        transition: transform 0.4s ease;
+        z-index: 1000;
+    }
+
+    /* لما تدوس على التلات شرط */
+    .menu-check:checked ~ .mobile-overlay{
+        opacity: 1;
+        visibility: visible;
+    }
+    .menu-check:checked ~ .mobile-menu{
+        transform: translateX(0);
+    }
+    body:has(.menu-check:checked){
+        overflow: hidden;
+    }
+
+    .menu-close{
+        width: 62px;
+        height: 42px;
+        border-radius: 30px;
+        background: #777;
+        color: var(--whiteColor);
+        font-size: 22px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+    }
+    .menu-close:hover{
+        background: var(--primaryColor);
+    }
+
+    .menu-logo{
+        display: block;
+        width: 310px;
+        max-width: 100%;
+        margin: 60px 0 20px;
+    }
+    .menu-links{
+        display: none;
+        list-style: none;
+        flex-direction: column;
+        margin-bottom: 30px;
+    }
+    .menu-links a{
+        display: block;
+        padding: 14px 0;
+        color: var(--whiteColor);
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .menu-links a:hover{
+        color: var(--primaryColor);
+    }
+    .menu-desc{
+        font-size: 22px;
+        line-height: 1.25;
+        margin-bottom: 20px;
+    }
+    .menu-socials{
+        display: flex;
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+    .menu-socials a{
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        border: 1px solid var(--whiteColor);
+        color: var(--whiteColor);
+        font-size: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    .menu-socials a:hover{
+        color: var(--primaryColor);
+        border-color: var(--primaryColor);
+    }
+    .menu-title{
+        font-family: var(--font-2);
+        font-size: 30px;
+        width: 80%;
+        padding-bottom: 20px;
+        margin-bottom: 25px;
+        border-bottom: 1px solid var(--whiteColor);
+    }
+    .menu-contact{
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding-bottom: 30px;
+    }
+    .menu-contact li{
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 18px;
+        line-height: 1.9;
+    }
+    .menu-contact li > i{
+        width: 50px;
+        height: 50px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: var(--primaryColor);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+    .menu-gallery{
+        display: flex;
+        gap: 12px;
+        margin: 0 -32px;
+        overflow-x: auto;
+    }
+    .menu-gallery img{
+        flex: 0 0 auto;
+        width: auto;
+        max-width: none;
+        height: 140px;
+        display: block;
+    }
+}
+
+@media (max-width: 576px){
+    .mobile-menu{
+        padding: 25px 20px 0;
+    }
+    .menu-links{
+        display: flex;           /* لينكات الصفحة تظهر جوه المينيو */
+    }
+    .menu-logo{
+        margin-top: 40px;
+    }
+    .menu-desc{
+        font-size: 18px;
+    }
+    .menu-socials{
+        gap: 15px;
+    }
+    .menu-socials a{
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
+    .menu-title{
+        width: 100%;
+        font-size: 24px;
+    }
+    .menu-contact li{
+        font-size: 15px;
+    }
+    .menu-gallery{
+        margin: 0 -20px;
+    }
+}
+
+@media (max-width: 320px){
+    .menu-socials{
+        gap: 10px;
+    }
+    .menu-socials a{
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+    .menu-desc{
+        font-size: 16px;
+    }
+    .menu-contact li{
+        font-size: 13px;
+        gap: 10px;
+    }
+}
+
+/*    تجاوب الجزء اللى قبل الاخير    */
+
+@media (max-width: 992px){
+    .news .news-container{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        justify-content: normal;
+        gap: 20px;
+    }
+    .news .news-card h3{
+        font-size: 14px;
+    }
+    .news .news-meta{
+        left: -8px;
+        font-size: 9px;
+        gap: 6px;
+    }
+}
+@media (max-width: 768px){
+    .news{
+        gap: 40px;
+    }
+    .news .news-card h3{
+        font-size: 12px;
+    }
+    .news .news-meta{
+        left: -6px;
+        bottom: 14px;
+        padding: 3px 6px;
+        font-size: 8px;
+        gap: 5px;
+    }
+    .news .read-more{
+        font-size: 10px;
+    }
+    .news .read-more span{
+        width: 20px;
+        height: 20px;
+        font-size: 8px;
+    }
+}
+@media (max-width: 576px){
+    .news .news-container{
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        width: 100%;
+        margin: 0 auto;
+        gap: 40px;
+    }
+    .news .news-meta{
+        left: -10px;
+        bottom: 18px;
+        font-size: 10px;
+        gap: 8px;
+    }
+    .news .news-card h3{
+        font-size: 16px;
+    }
+    .news .read-more{
+        font-size: 12px;
+    }
+    .news .read-more span{
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
+    }
+    .back-top{
+        width: 42px;
+        height: 42px;
+        right: 12px;
+        bottom: 12px;
+        font-size: 16px;
+    }
+}
+@media (max-width: 320px){
+    .news .news-meta{
+        left: 0;
+        font-size: 8px;
+    }
+    .news .news-card h3{
+        font-size: 14px;
+    }
+}
